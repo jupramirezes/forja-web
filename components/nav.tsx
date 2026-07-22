@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { LogoMark } from './logo'
 
 const links = [
@@ -13,6 +14,10 @@ const links = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+  const lightRoutes = ['/', '/demos', '/casos', '/como-trabajamos', '/capacidades']
+  const isLight = lightRoutes.some((r) => (r === '/' ? pathname === '/' : pathname?.startsWith(r)))
+  const solid = scrolled || isLight
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16)
@@ -25,7 +30,7 @@ export function Nav() {
     <header
       className={[
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled
+        solid
           ? 'border-b border-ink-800 bg-ink-950/80 backdrop-blur-md'
           : 'bg-transparent',
       ].join(' ')}

@@ -70,14 +70,6 @@ export function Footer() {
                   WhatsApp
                 </a>
               </li>
-              <li>
-                <a
-                  href="mailto:hola@forja.digital"
-                  className="text-ink-200 hover:text-white"
-                >
-                  hola@forja.digital
-                </a>
-              </li>
               <li className="text-ink-300">Medellín, Colombia</li>
             </ul>
           </div>

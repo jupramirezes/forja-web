@@ -5,44 +5,56 @@ import { casos } from '@/lib/casos'
 export const metadata: Metadata = {
   title: 'Casos',
   description:
-    'Sistemas en producción para fabricantes, inmobiliarias, retail y automatizaciones a medida.',
+    'Sistemas reales hechos a la medida: un fabricante, una inmobiliaria, una marca de retail y asistentes con IA para tareas del día a día.',
 }
 
 const statusStyles: Record<string, string> = {
-  Producción: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20',
-  'En entrega': 'bg-ember-500/10 text-ember-300 border-ember-500/30',
-  Activo: 'bg-spark-400/10 text-spark-400 border-spark-400/20',
+  Producción: 'border-emerald-300 bg-emerald-50 text-emerald-600',
+  'En entrega': 'border-ember-300 bg-ember-50 text-ember-600',
+  Activo: 'border-spark-400/40 bg-spark-400/10 text-spark-500',
 }
 
 export default function CasosIndexPage() {
   return (
-    <section className="section pt-36">
-      <div className="container-x">
-        <div className="mb-12 max-w-2xl">
-          <div className="section-eyebrow mb-3">Casos</div>
-          <h1 className="h1 text-balance">
-            Todo lo que estamos{' '}
-            <span className="text-gradient-forge">forjando</span>.
+    <main className="relative overflow-hidden bg-[#FBF7F2] text-slate-900">
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-ember-400/25 blur-3xl animate-spark-float" />
+        <div className="absolute -right-16 top-1/3 h-96 w-96 rounded-full bg-spark-400/20 blur-3xl animate-glow-pulse" />
+        <div className="absolute bottom-40 left-1/4 h-72 w-72 rounded-full bg-ember-300/20 blur-3xl animate-spark-float" />
+      </div>
+
+      <section className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-12 pt-32 sm:pt-40">
+        <div className="max-w-2xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-ember-200 bg-white/70 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-ember-700 backdrop-blur">
+            Casos
+          </span>
+          <h1 className="mt-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl">
+            Lo que ya <span className="text-gradient-forge">construimos</span>
           </h1>
-          <p className="mt-5 text-lg text-ink-200 text-pretty">
-            Cada caso es un sistema en producción o en entrega activa. Los
-            nombres se omiten por acuerdo con cada cliente; los números son
-            verificables bajo NDA.
+          <p className="mt-5 text-pretty text-lg leading-relaxed text-slate-600">
+            Cada caso es un sistema real, en uso o en entrega. Sectores muy
+            distintos, una misma idea: entender el proceso de cada negocio y
+            volverlo un sistema hecho a su medida. Los nombres los reservamos por
+            acuerdo con cada cliente.
           </p>
         </div>
+      </section>
 
+      <section className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-28">
         <div className="grid gap-6 md:grid-cols-2">
           {casos.map((c) => (
             <Link
               key={c.slug}
               href={`/casos/${c.slug}`}
-              className="group card card-hover block overflow-hidden p-7"
+              className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white/70 p-7 backdrop-blur transition-all hover:-translate-y-1 hover:border-ember-300 hover:shadow-xl hover:shadow-ember-500/10"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="chip">{c.sector}</span>
-                  <span className="text-ink-400">·</span>
-                  <span className="text-ink-300">{c.zona}</span>
+                  <span className="inline-flex items-center rounded-full border border-slate-200 bg-white/60 px-3 py-1 text-xs font-medium text-slate-600 backdrop-blur">
+                    {c.sector}
+                  </span>
+                  <span className="text-slate-400">·</span>
+                  <span className="text-slate-500">{c.zona}</span>
                 </div>
                 <span
                   className={[
@@ -62,10 +74,10 @@ export default function CasosIndexPage() {
                 <span className="text-5xl font-bold leading-none text-gradient-forge">
                   {c.metricKey}
                 </span>
-                <span className="text-xs text-ink-300">{c.metricLabel}</span>
+                <span className="text-xs text-slate-500">{c.metricLabel}</span>
               </div>
 
-              <h2 className="mt-6 text-xl font-semibold leading-snug text-white text-balance">
+              <h2 className="mt-6 text-balance text-xl font-semibold leading-snug text-slate-900">
                 {c.headline}
               </h2>
 
@@ -73,14 +85,14 @@ export default function CasosIndexPage() {
                 {c.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-md bg-ink-800 px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink-300"
+                    className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] uppercase tracking-wider text-slate-500"
                   >
                     {t}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-7 flex items-center gap-2 text-sm font-semibold text-ember-400">
+              <div className="mt-7 flex items-center gap-2 text-sm font-semibold text-ember-600">
                 Ver caso completo
                 <svg
                   width="16"
@@ -97,7 +109,7 @@ export default function CasosIndexPage() {
             </Link>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
   )
 }

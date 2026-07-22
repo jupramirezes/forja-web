@@ -1,129 +1,64 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { StepsList } from './steps-list'
 
 export const metadata: Metadata = {
   title: 'Cómo trabajamos',
   description:
-    'Cinco pasos desde el dolor real hasta el sistema en producción. Sin sorpresas, sin lock-in.',
+    'Cinco pasos para pasar de tu proceso real a un sistema funcionando. Sin sorpresas y con tu información siempre en tu poder.',
 }
-
-const steps = [
-  {
-    n: '01',
-    title: 'Descubrimos',
-    body:
-      'Una reunión de 45 minutos con quien vive el proceso. Preguntamos más que hablamos. Buscamos entender la tarea que más tiempo te quita, el miedo a continuidad si alguien clave se va, y el costo real de los errores actuales.',
-    deliverable: 'Notas + diagnóstico inicial.',
-  },
-  {
-    n: '02',
-    title: 'Especificamos',
-    body:
-      'Convertimos lo conversado en un documento corto: qué se construye, cómo se integra, qué queda fuera, cuándo se entrega, cuánto cuesta. Si algo no se entiende, lo reescribimos hasta que sí. Aprobado por ti, arrancamos.',
-    deliverable: 'Documento de alcance + cronograma + precio fijo.',
-  },
-  {
-    n: '03',
-    title: 'Construimos',
-    body:
-      'Sprints semanales con demo. Tú ves avance cada semana, no a los tres meses. Usamos IA como acelerador de construcción y revisión, pero ningún criterio de negocio se delega a la IA. Cada cambio queda con autor y fecha.',
-    deliverable: 'Demos semanales + ambiente de pruebas + repo público para ti.',
-  },
-  {
-    n: '04',
-    title: 'Probamos',
-    body:
-      'Con tus datos reales antes de soltar a producción. Si hay errores, se ven en pruebas, no con tu cliente. Sentry queda monitoreando todo lo que pasa en vivo.',
-    deliverable: 'Plan de pruebas + monitoreo activado + ajustes finales.',
-  },
-  {
-    n: '05',
-    title: 'Entregamos',
-    body:
-      'Código en tu GitHub, datos en tu Supabase, app publicada en tu Vercel. Documentación completa. Soporte mensual opcional. Si quieres irte un día, otro equipo puede tomar el proyecto sin migración rara.',
-    deliverable: 'Acceso completo + documentación + soporte opcional.',
-  },
-]
 
 export default function ComoTrabajamosPage() {
   return (
-    <>
-      <section className="relative overflow-hidden pb-12 pt-36">
-        <div className="absolute inset-0 -z-10 grid-bg mask-fade-b opacity-40" />
-        <div className="container-x max-w-3xl">
-          <div className="section-eyebrow mb-3">Cómo trabajamos</div>
-          <h1 className="h1 text-balance">
-            Cinco pasos.{' '}
-            <span className="text-gradient-forge">Sin sorpresas.</span>
-          </h1>
-          <p className="mt-6 text-lg text-ink-200 text-pretty">
-            El mismo flujo con el que entregamos el CRM y el CPQ de un
-            fabricante metalmecánico, y el sitio de una inmobiliaria boutique.
-            Si la primera reunión sale bien, en menos de una semana tienes
-            propuesta cerrada. Si no, igual quedamos conocidos.
-          </p>
-        </div>
+    <main className="relative overflow-hidden bg-[#FBF7F2] text-slate-900">
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-ember-400/25 blur-3xl animate-spark-float" />
+        <div className="absolute -right-16 top-1/3 h-96 w-96 rounded-full bg-spark-400/20 blur-3xl animate-glow-pulse" />
+        <div className="absolute bottom-32 left-1/4 h-72 w-72 rounded-full bg-ember-300/20 blur-3xl animate-spark-float" />
+      </div>
+
+      <section className="relative z-10 mx-auto w-full max-w-3xl px-6 pb-12 pt-32 sm:pt-40">
+        <span className="inline-flex items-center gap-2 rounded-full border border-ember-200 bg-white/70 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.18em] text-ember-700 backdrop-blur">
+          Cómo trabajamos
+        </span>
+        <h1 className="mt-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl">
+          Cinco pasos. <span className="text-gradient-forge">Sin sorpresas.</span>
+        </h1>
+        <p className="mt-6 text-pretty text-lg leading-relaxed text-slate-600">
+          Es el mismo camino con el que construimos el CRM y el cotizador de un
+          fabricante y la plataforma de una inmobiliaria. Si la primera reunión
+          sale bien, tienes una propuesta clara muy pronto. Y si no avanzamos, al
+          menos ya nos conocemos.
+        </p>
       </section>
 
-      <section className="section pt-16">
-        <div className="container-x max-w-4xl space-y-16">
-          {steps.map((s) => (
-            <div
-              key={s.n}
-              className="grid gap-8 sm:grid-cols-[120px_1fr] sm:gap-12"
+      <section className="relative z-10 mx-auto w-full max-w-4xl px-6 pb-20 pt-8">
+        <StepsList />
+      </section>
+
+      <section className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-28">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ember-500 to-spark-500 p-10 shadow-2xl shadow-ember-500/30 sm:p-14">
+          <div className="relative max-w-2xl">
+            <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Si nos vamos, tu negocio sigue.
+            </h2>
+            <p className="mt-4 text-pretty text-lg leading-relaxed text-white/90">
+              Todo queda a tu nombre desde el primer día: el sistema, tus datos,
+              tus archivos y la página publicada. Tu información queda en tu poder,
+              no en el nuestro. Si algún día quieres trabajar con otro equipo, le
+              pasas los accesos y todo sigue. Sin migraciones raras y sin quedar
+              amarrado a nadie.
+            </p>
+            <Link
+              href="/agendar"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-ember-700 shadow-lg transition-transform hover:scale-[1.03]"
             >
-              <div>
-                <div className="font-mono text-5xl font-bold text-gradient-forge">
-                  {s.n}
-                </div>
-              </div>
-              <div className="border-l border-ink-700 pl-8">
-                <h2 className="text-2xl font-bold text-white">{s.title}</h2>
-                <p className="mt-4 leading-relaxed text-ink-200 text-pretty">
-                  {s.body}
-                </p>
-                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-ember-500/30 bg-ember-500/5 px-3 py-1 text-xs text-ember-300">
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <path d="M9 12l2 2 4-4" />
-                    <circle cx="12" cy="12" r="10" />
-                  </svg>
-                  Entregable: {s.deliverable}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container-x">
-          <div className="card relative overflow-hidden p-8 sm:p-12">
-            <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-ember-500/10 blur-3xl" />
-            <div className="relative max-w-2xl">
-              <h2 className="h3 text-balance">
-                Si nos vamos, el negocio sigue.
-              </h2>
-              <p className="mt-4 text-ink-200 text-pretty">
-                Tus cuentas son tuyas desde el día uno: GitHub (código),
-                Supabase (datos y archivos), Vercel (publicación), Sentry
-                (monitoreo). Si en algún momento quieres trabajar con otro
-                equipo, le entregas accesos y sigue. Sin migración. Sin
-                vendor lock-in. Sin extorsión técnica.
-              </p>
-              <Link href="/agendar" className="btn-primary mt-7">
-                Conversemos
-              </Link>
-            </div>
+              Conversemos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5"><path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </Link>
           </div>
         </div>
       </section>
-    </>
+    </main>
   )
 }

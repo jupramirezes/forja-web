@@ -17,17 +17,17 @@ const jetbrains = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://forja.digital'),
+  metadataBase: new URL('https://forja-xi.vercel.app'),
   title: {
-    default: 'Forja · Soluciones digitales a medida para pymes',
+    default: 'Forja · Software a la medida para tu empresa',
     template: '%s · Forja',
   },
   description:
-    'Forjamos CRMs, sistemas de cotización, sitios y automatizaciones a medida con IA. Casos reales: cotización 2 días → 20 min; sitio inmobiliario en 3 semanas, 10× más barato.',
+    'Construimos software a la medida con IA para pymes: cotizadores, gestión, asistentes por WhatsApp, tiendas y más. Entendemos tu proceso real y lo volvemos un sistema que te ahorra tiempo.',
   openGraph: {
     title: 'Forja · Soluciones digitales a medida',
     description:
-      'Convertimos tu proceso real en sistema. En semanas, no años.',
+      'Software a la medida para tu empresa. Mira en vivo lo que construimos y cómo se vería para tu negocio.',
     type: 'website',
     locale: 'es_CO',
     siteName: 'Forja',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Forja · Soluciones digitales a medida',
     description:
-      'Convertimos tu proceso real en sistema. En semanas, no años.',
+      'Software a la medida para tu empresa. Mira en vivo lo que construimos y cómo se vería para tu negocio.',
   },
   icons: {
     icon: [
@@ -60,7 +60,7 @@ export default function RootLayout({
     >
       <body>
         <Nav />
-        <main>{children}</main>
+        {children}
         <Footer />
       </body>
     </html>
